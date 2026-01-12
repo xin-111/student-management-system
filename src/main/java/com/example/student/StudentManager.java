@@ -251,4 +251,16 @@ public class StudentManager {
             DatabaseConnection.closeConnection(conn);
         }
     }
+    // 示例：在StudentManager类中新增deleteStudent方法
+    public boolean deleteStudent(int studentId) {
+        String sql = "DELETE FROM student WHERE id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, studentId);
+            return pstmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 }
